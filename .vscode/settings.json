@@ -1,0 +1,4 @@
+{
+    "java.jvm.args": "-javaagent:C:/Users/sarac/.m2/repository/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar",
+    "java.compile.nullAnalysis.mode": "disabled"
+}

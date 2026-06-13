@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.HistorialController"
+            prefWidth="1100" prefHeight="700">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Historial de Registros" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="14" style="-fx-padding:20;">
+
+            <!-- Filtros -->
+            <HBox styleClass="form-pane" spacing="16" alignment="CENTER_LEFT">
+                <Label text="Placa:" styleClass="field-label"/>
+                <TextField fx:id="txtFiltroPlaca" promptText="Ej: ABC123"
+                           styleClass="text-field" prefWidth="140"/>
+
+                <Label text="Fecha:" styleClass="field-label"/>
+                <DatePicker fx:id="dpFiltroFecha" styleClass="date-picker" prefWidth="160"/>
+
+                <Label text="Tipo:" styleClass="field-label"/>
+                <ComboBox fx:id="cmbFiltroTipo" promptText="Todos"
+                          styleClass="combo-box" prefWidth="130"/>
+
+                <Button text="Buscar" styleClass="btn-primary" onAction="#handleBuscar"/>
+                <Button text="Limpiar Filtros" styleClass="btn-secondary" onAction="#handleLimpiar"/>
+                <Label fx:id="lblConteo" styleClass="msg-info" text=""/>
+            </HBox>
+
+            <!-- Tabla resultados -->
+            <TableView fx:id="tablaHistorial" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId"      text="ID"       prefWidth="60"/>
+                    <TableColumn fx:id="colPlaca"   text="Placa"    prefWidth="90"/>
+                    <TableColumn fx:id="colTipo"    text="Tipo"     prefWidth="90"/>
+                    <TableColumn fx:id="colEntrada" text="Entrada"  prefWidth="150"/>
+                    <TableColumn fx:id="colSalida"  text="Salida"   prefWidth="150"/>
+                    <TableColumn fx:id="colTiempo"  text="Tiempo"   prefWidth="90"/>
+                    <TableColumn fx:id="colValor"   text="Valor"    prefWidth="100"/>
+                    <TableColumn fx:id="colEstado"  text="Estado"   prefWidth="90"/>
+                    <TableColumn fx:id="colCajero"  text="Cajero"   prefWidth="110"/>
+                </columns>
+                <placeholder><Label text="No se encontraron registros."/></placeholder>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.GestionTarifasController"
+            prefWidth="900" prefHeight="600">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Gestión de Tarifas" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="20" style="-fx-padding:20;">
+
+            <!-- Tabla -->
+            <VBox HBox.hgrow="ALWAYS" spacing="10">
+                <TableView fx:id="tablaTarifas" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colTipo"    text="Tipo Vehículo" prefWidth="140"/>
+                        <TableColumn fx:id="colValor"   text="Valor/Hora"    prefWidth="130"/>
+                        <TableColumn fx:id="colActiva"  text="Activa"        prefWidth="80"/>
+                        <TableColumn fx:id="colVigencia" text="Vigencia"     prefWidth="160"/>
+                    </columns>
+                    <placeholder><Label text="No hay tarifas registradas."/></placeholder>
+                </TableView>
+                <Button text="Editar Seleccionada" styleClass="btn-secondary" onAction="#handleEditar"/>
+            </VBox>
+
+            <!-- Formulario -->
+            <VBox styleClass="form-pane" spacing="14" prefWidth="300">
+                <Label fx:id="lblFormTitulo" text="Nueva Tarifa"
+                       style="-fx-font-size:15;-fx-font-weight:bold;-fx-text-fill:#1a237e;"/>
+
+                <VBox spacing="4">
+                    <Label text="Tipo de Vehículo *" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbTipo" styleClass="combo-box" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Valor por Hora * ($)" styleClass="field-label"/>
+                    <TextField fx:id="txtValor" promptText="Ej: 3000" styleClass="text-field"/>
+                </VBox>
+                <CheckBox fx:id="chkActiva" text="Tarifa activa" selected="true"/>
+
+                <Label fx:id="lblMsg" styleClass="msg-error" text="" wrapText="true"/>
+
+                <HBox spacing="10">
+                    <Button text="Guardar" styleClass="btn-primary" onAction="#handleGuardar"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="Limpiar" styleClass="btn-secondary" onAction="#handleLimpiar"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

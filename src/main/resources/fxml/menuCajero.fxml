@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.MenuCajeroController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- Header -->
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Label text="Sistema de Parqueadero" styleClass="header-title"/>
+            <Label fx:id="lblBienvenida" styleClass="header-subtitle" HBox.hgrow="ALWAYS"/>
+            <Button text="Cerrar Sesión" styleClass="btn-secondary" onAction="#handleCerrarSesion"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="20" style="-fx-padding: 30;">
+            <Label text="Panel Cajero" style="-fx-font-size:18;-fx-font-weight:bold;-fx-text-fill:#1a237e;"/>
+            <GridPane hgap="20" vgap="20" alignment="CENTER">
+                <Button text="&#x1F697;  Registrar Ingreso"   styleClass="btn-menu" onAction="#handleIngreso"         GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Button text="&#x1F6AA;  Registrar Salida"    styleClass="btn-menu" onAction="#handleSalida"          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Button text="&#x1F4CB;  Vehículos Activos"   styleClass="btn-menu" onAction="#handleActivos"         GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Button text="&#x1F50D;  Buscar Vehículo"     styleClass="btn-menu" onAction="#handleBuscar"          GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Button text="&#x1F3AF;  Tablero Ocupación"   styleClass="btn-menu" onAction="#handleTablero"         GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER"/>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

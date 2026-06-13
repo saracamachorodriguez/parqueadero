@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.RegistrarSalidaController"
+            prefWidth="900" prefHeight="600">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Registrar Salida de Vehículo" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding:30;" alignment="TOP_CENTER">
+
+            <!-- Búsqueda -->
+            <HBox styleClass="form-pane" spacing="12" alignment="CENTER_LEFT">
+                <Label text="Buscar por Placa:" styleClass="field-label"/>
+                <TextField fx:id="txtBuscarPlaca" promptText="Ej: ABC123"
+                           styleClass="text-field" prefWidth="200"/>
+                <Button text="Buscar" styleClass="btn-primary" onAction="#handleBuscar"/>
+                <Label fx:id="lblBusquedaMsg" styleClass="msg-error" text=""/>
+            </HBox>
+
+            <!-- Datos del registro encontrado -->
+            <VBox fx:id="panelDatos" styleClass="form-pane" spacing="12" visible="false">
+                <Label text="Datos del Vehículo" style="-fx-font-size:14;-fx-font-weight:bold;-fx-text-fill:#1a237e;"/>
+                <GridPane hgap="20" vgap="10">
+                    <Label text="Placa:"         styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label fx:id="lblPlaca"       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Tipo:"           styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="lblTipo"        GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Espacio:"        styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label fx:id="lblEspacio"     GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Hora Entrada:"   styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <Label fx:id="lblHoraEntrada" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Tiempo:"         styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <Label fx:id="lblTiempo"      GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Label text="Valor a Pagar:"  styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                    <Label fx:id="lblValor"       styleClass="comprobante-total" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                </GridPane>
+
+                <VBox spacing="4">
+                    <Label text="Observación (opcional):" styleClass="field-label"/>
+                    <TextArea fx:id="txtObservacion" promptText="Ingrese observación..."
+                              prefRowCount="2" wrapText="true"/>
+                </VBox>
+
+                <Label fx:id="lblMensaje" styleClass="msg-error" text="" wrapText="true"/>
+
+                <Button text="Confirmar Pago y Salida" styleClass="btn-success"
+                        onAction="#handleConfirmar" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

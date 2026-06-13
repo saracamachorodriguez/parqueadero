@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.ConfiguracionCapacidadController"
+            prefWidth="700" prefHeight="500">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Configuración de Capacidad" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="30" style="-fx-padding:40;" alignment="TOP_CENTER">
+
+            <VBox styleClass="form-pane" spacing="16" maxWidth="480">
+                <Label text="Capacidades del Parqueadero"
+                       style="-fx-font-size:16;-fx-font-weight:bold;-fx-text-fill:#1a237e;"/>
+
+                <GridPane hgap="20" vgap="14">
+                    <Label text="Capacidad Total *" styleClass="field-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtTotal" styleClass="text-field" prefWidth="160"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Capacidad Carros *" styleClass="field-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtCarros" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Capacidad Motos *" styleClass="field-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtMotos" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Capacidad Bicicletas *" styleClass="field-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtBicicletas" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+
+                <Label fx:id="lblInfo" styleClass="msg-info" text=""
+                       wrapText="true" maxWidth="440"/>
+                <Label fx:id="lblMsg" styleClass="msg-error" text=""
+                       wrapText="true" maxWidth="440"/>
+
+                <Button text="Guardar Configuración" styleClass="btn-primary"
+                        onAction="#handleGuardar" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

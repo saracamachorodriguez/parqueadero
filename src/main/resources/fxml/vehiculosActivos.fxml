@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.VehiculosActivosController"
+            prefWidth="1000" prefHeight="650">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Vehículos Activos en el Parqueadero" styleClass="header-title" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblConteo" styleClass="header-subtitle"/>
+            <Button text="&#x21BB; Refrescar" styleClass="btn-secondary" onAction="#handleRefrescar"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox style="-fx-padding:20;" spacing="10">
+            <TableView fx:id="tablaActivos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPlaca"    text="Placa"          prefWidth="100"/>
+                    <TableColumn fx:id="colTipo"     text="Tipo"           prefWidth="100"/>
+                    <TableColumn fx:id="colEspacio"  text="Espacio"        prefWidth="80"/>
+                    <TableColumn fx:id="colEntrada"  text="Hora Ingreso"   prefWidth="160"/>
+                    <TableColumn fx:id="colTiempo"   text="Tiempo"         prefWidth="100"/>
+                    <TableColumn fx:id="colCajero"   text="Cajero"         prefWidth="120"/>
+                    <TableColumn fx:id="colValorAcum" text="Valor Acum."   prefWidth="110"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay vehículos activos actualmente."/>
+                </placeholder>
+            </TableView>
+            <Label text="Se actualiza automáticamente cada 30 segundos."
+                   styleClass="msg-info"/>
+        </VBox>
+    </center>
+</BorderPane>

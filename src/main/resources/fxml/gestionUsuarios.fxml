@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.GestionUsuariosController"
+            prefWidth="1000" prefHeight="650">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Gestión de Usuarios" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="20" style="-fx-padding:20;">
+
+            <!-- Tabla de usuarios -->
+            <VBox HBox.hgrow="ALWAYS" spacing="10">
+                <TableView fx:id="tablaUsuarios" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colNombre" text="Nombre"  prefWidth="160"/>
+                        <TableColumn fx:id="colRol"    text="Rol"     prefWidth="100"/>
+                        <TableColumn fx:id="colActivo" text="Activo"  prefWidth="80"/>
+                    </columns>
+                    <placeholder><Label text="No hay usuarios."/></placeholder>
+                </TableView>
+                <HBox spacing="10">
+                    <Button text="Editar Seleccionado"    styleClass="btn-secondary" onAction="#handleEditar"/>
+                    <Button text="Activar / Desactivar"   styleClass="btn-secondary" onAction="#handleToggleActivo"/>
+                </HBox>
+            </VBox>
+
+            <!-- Formulario -->
+            <VBox styleClass="form-pane" spacing="14" prefWidth="320">
+                <Label fx:id="lblFormTitulo" text="Nuevo Usuario"
+                       style="-fx-font-size:15;-fx-font-weight:bold;-fx-text-fill:#1a237e;"/>
+
+                <VBox spacing="4">
+                    <Label text="Nombre *" styleClass="field-label"/>
+                    <TextField fx:id="txtNombre" styleClass="text-field"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Contraseña *" styleClass="field-label"/>
+                    <PasswordField fx:id="txtContrasena" styleClass="password-field"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Rol *" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbRol" styleClass="combo-box" maxWidth="Infinity"/>
+                </VBox>
+                <CheckBox fx:id="chkActivo" text="Usuario activo" selected="true"/>
+
+                <Label fx:id="lblMsg" styleClass="msg-error" text="" wrapText="true"/>
+
+                <HBox spacing="10">
+                    <Button text="Guardar" styleClass="btn-primary" onAction="#handleGuardar"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="Limpiar" styleClass="btn-secondary" onAction="#handleLimpiar"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

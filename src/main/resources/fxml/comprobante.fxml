@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.ComprobanteController"
+            prefWidth="700" prefHeight="580">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER" spacing="20">
+            <Label text="Comprobante de Pago" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding:30;" alignment="TOP_CENTER">
+            <VBox styleClass="comprobante-box" spacing="12" prefWidth="600">
+
+                <Label text="PARQUEADERO - COMPROBANTE" styleClass="comprobante-titulo" alignment="CENTER" maxWidth="Infinity"/>
+                <Separator/>
+
+                <GridPane hgap="20" vgap="10">
+                    <Label text="N° Registro:"    styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label fx:id="lblId"          styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Placa:"          styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="lblPlaca"       styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Tipo Vehículo:"  styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label fx:id="lblTipo"        styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Espacio:"        styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <Label fx:id="lblEspacio"     styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                    <Label text="Hora Entrada:"   styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <Label fx:id="lblEntrada"     styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                    <Label text="Hora Salida:"    styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                    <Label fx:id="lblSalida"      styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                    <Label text="Tiempo Total:"   styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                    <Label fx:id="lblTiempo"      styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+                    <Label text="Cajero Ingreso:" styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                    <Label fx:id="lblCajeroReg"   styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+                    <Label text="Cajero Salida:"  styleClass="comprobante-row-label" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+                    <Label fx:id="lblCajeroSal"   styleClass="comprobante-row-value" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+                </GridPane>
+
+                <Separator/>
+                <HBox alignment="CENTER_LEFT" spacing="20">
+                    <Label text="TOTAL PAGADO:" styleClass="comprobante-row-label"
+                           style="-fx-font-size:16;"/>
+                    <Label fx:id="lblTotal" styleClass="comprobante-total"/>
+                </HBox>
+            </VBox>
+
+            <HBox spacing="16" alignment="CENTER">
+                <Button text="&#x1F5A8; Imprimir" styleClass="btn-primary"  onAction="#handleImprimir"/>
+                <Button text="Volver al Menú"      styleClass="btn-secondary" onAction="#handleVolver"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

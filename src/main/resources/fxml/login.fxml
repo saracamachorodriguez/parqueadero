@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.parqueadero.controller.LoginController"
+           styleClass="login-container"
+           prefWidth="900" prefHeight="600">
+
+    <VBox styleClass="login-form" alignment="CENTER" spacing="18"
+          maxWidth="400" maxHeight="460">
+
+        <!-- Logo / Título -->
+        <Label text="&#x1F697;  PARQUEADERO" styleClass="login-title"/>
+        <Label text="Sistema de Gestión" styleClass="login-subtitle"/>
+
+        <Separator prefWidth="300"/>
+
+        <!-- Campo usuario -->
+        <VBox spacing="5">
+            <Label text="Usuario" styleClass="field-label"/>
+            <TextField fx:id="txtUsuario" promptText="Ingrese su usuario"
+                       styleClass="text-field" prefWidth="300"/>
+        </VBox>
+
+        <!-- Campo contraseña -->
+        <VBox spacing="5">
+            <Label text="Contraseña" styleClass="field-label"/>
+            <PasswordField fx:id="txtContrasena" promptText="Ingrese su contraseña"
+                           styleClass="password-field" prefWidth="300"/>
+        </VBox>
+
+        <!-- Mensaje de error -->
+        <Label fx:id="lblError" styleClass="msg-error" text="" wrapText="true"
+               maxWidth="300" alignment="CENTER"/>
+
+        <!-- Botón -->
+        <Button fx:id="btnLogin" text="INICIAR SESIÓN" styleClass="btn-primary"
+                prefWidth="300" onAction="#handleLogin"
+                defaultButton="true"/>
+
+    </VBox>
+</StackPane>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Conexión a MySQL -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/parqueadero_db?useSSL=false&amp;serverTimezone=America/Bogota&amp;allowPublicKeyRetrieval=true</property>
+        <property name="hibernate.connection.username">parqueadero</property>
+        <property name="hibernate.connection.password">parqueadero123</property>
+
+        <!-- Dialecto MySQL 8 -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- Pool de conexiones básico -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- DDL: actualiza tablas automáticamente -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Logging SQL en desarrollo -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Mapeo de entidades -->
+        <mapping class="com.parqueadero.model.Usuario"/>
+        <mapping class="com.parqueadero.model.Vehiculo"/>
+        <mapping class="com.parqueadero.model.Espacio"/>
+        <mapping class="com.parqueadero.model.Tarifa"/>
+        <mapping class="com.parqueadero.model.Configuracion"/>
+        <mapping class="com.parqueadero.model.Registro"/>
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.ReporteDiarioController"
+            prefWidth="1000" prefHeight="700">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Reporte Diario" styleClass="header-title" HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding:20;">
+
+            <!-- Selector fecha -->
+            <HBox styleClass="form-pane" spacing="16" alignment="CENTER_LEFT">
+                <Label text="Seleccionar Fecha:" styleClass="field-label"/>
+                <DatePicker fx:id="dpFecha" styleClass="date-picker" prefWidth="180"/>
+                <Button text="Generar Reporte" styleClass="btn-primary" onAction="#handleGenerar"/>
+            </HBox>
+
+            <!-- Tarjetas resumen -->
+            <HBox fx:id="panelResumen" spacing="16" visible="false">
+                <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Total Ingresos" styleClass="card-title"/>
+                    <Label fx:id="lblIngresos" text="0" styleClass="card-value"/>
+                </VBox>
+                <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Total Salidas" styleClass="card-title"/>
+                    <Label fx:id="lblSalidas" text="0" styleClass="card-value"/>
+                </VBox>
+                <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Recaudo Total" styleClass="card-title"/>
+                    <Label fx:id="lblRecaudo" text="0" styleClass="card-value"
+                           style="-fx-text-fill:#2e7d32;"/>
+                </VBox>
+                <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Vehículos Únicos" styleClass="card-title"/>
+                    <Label fx:id="lblOcupacion" text="0" styleClass="card-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Desglose por tipo -->
+            <HBox fx:id="panelDesglose" spacing="16" visible="false">
+                <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Carros" styleClass="card-title"/>
+                    <Label fx:id="lblCarros" text="0 ingresos" styleClass="msg-info"/>
+                    <Label fx:id="lblRecaudoCarros" text="0" style="-fx-font-weight:bold;"/>
+                </VBox>
+                <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Motos" styleClass="card-title"/>
+                    <Label fx:id="lblMotos" text="0 ingresos" styleClass="msg-info"/>
+                    <Label fx:id="lblRecaudoMotos" text="0" style="-fx-font-weight:bold;"/>
+                </VBox>
+                <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Bicicletas" styleClass="card-title"/>
+                    <Label fx:id="lblBicicletas" text="0 ingresos" styleClass="msg-info"/>
+                    <Label fx:id="lblRecaudoBicicletas" text="0" style="-fx-font-weight:bold;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Tabla detalle -->
+            <TableView fx:id="tablaDetalle" VBox.vgrow="ALWAYS" visible="false">
+                <columns>
+                    <TableColumn fx:id="colPlaca"   text="Placa"    prefWidth="90"/>
+                    <TableColumn fx:id="colTipo"    text="Tipo"     prefWidth="90"/>
+                    <TableColumn fx:id="colEntrada" text="Entrada"  prefWidth="150"/>
+                    <TableColumn fx:id="colSalida"  text="Salida"   prefWidth="150"/>
+                    <TableColumn fx:id="colTiempo"  text="Tiempo"   prefWidth="90"/>
+                    <TableColumn fx:id="colValor"   text="Valor"    prefWidth="100"/>
+                    <TableColumn fx:id="colEstado"  text="Estado"   prefWidth="90"/>
+                    <TableColumn fx:id="colCajero"  text="Cajero"   prefWidth="110"/>
+                </columns>
+                <placeholder><Label text="No hay operaciones para la fecha seleccionada."/></placeholder>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

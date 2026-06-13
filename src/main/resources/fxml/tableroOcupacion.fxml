@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.TableroOcupacionController"
+            prefWidth="900" prefHeight="620">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Tablero de Ocupación" styleClass="header-title" HBox.hgrow="ALWAYS"/>
+            <Button text="&#x21BB; Refrescar" styleClass="btn-secondary" onAction="#handleRefrescar"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="24" style="-fx-padding:30;" alignment="TOP_CENTER">
+
+            <!-- Resumen general -->
+            <HBox spacing="20" alignment="CENTER">
+                <VBox styleClass="card" spacing="8" prefWidth="180" alignment="CENTER">
+                    <Label text="Capacidad Total" styleClass="card-title"/>
+                    <Label fx:id="lblTotal" text="0" styleClass="card-value"/>
+                </VBox>
+                <VBox styleClass="card card-ocupado" spacing="8" prefWidth="180" alignment="CENTER">
+                    <Label text="Ocupados" styleClass="card-title"/>
+                    <Label fx:id="lblOcupados" text="0" styleClass="card-value"
+                           style="-fx-text-fill:#c62828;"/>
+                </VBox>
+                <VBox styleClass="card card-disponible" spacing="8" prefWidth="180" alignment="CENTER">
+                    <Label text="Disponibles" styleClass="card-title"/>
+                    <Label fx:id="lblDisponibles" text="0" styleClass="card-value"
+                           style="-fx-text-fill:#2e7d32;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Barra progreso general -->
+            <VBox styleClass="form-pane" spacing="10" prefWidth="700">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Ocupación general:" styleClass="field-label"/>
+                    <Label fx:id="lblPorcentaje" text="0%" style="-fx-font-weight:bold;"/>
+                </HBox>
+                <ProgressBar fx:id="progressOcupacion" prefWidth="650" prefHeight="20" progress="0"/>
+            </VBox>
+
+            <!-- Desglose por tipo -->
+            <Label text="Desglose por Tipo de Vehículo"
+                   style="-fx-font-size:14;-fx-font-weight:bold;-fx-text-fill:#1a237e;"/>
+
+            <HBox spacing="20" alignment="CENTER">
+                <!-- Carros -->
+                <VBox styleClass="card" spacing="10" prefWidth="220" alignment="CENTER">
+                    <Label text="&#x1F697;  Carros" styleClass="card-title"
+                           style="-fx-font-size:14;"/>
+                    <HBox spacing="16" alignment="CENTER">
+                        <VBox alignment="CENTER">
+                            <Label text="Cap." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblCapCarros" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;"/>
+                        </VBox>
+                        <VBox alignment="CENTER">
+                            <Label text="Ocup." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblOcupCarros" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;-fx-text-fill:#c62828;"/>
+                        </VBox>
+                        <VBox alignment="CENTER">
+                            <Label text="Disp." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblDispCarros" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;-fx-text-fill:#2e7d32;"/>
+                        </VBox>
+                    </HBox>
+                    <ProgressBar fx:id="progressCarros" prefWidth="190" prefHeight="10" progress="0"/>
+                </VBox>
+
+                <!-- Motos -->
+                <VBox styleClass="card" spacing="10" prefWidth="220" alignment="CENTER">
+                    <Label text="&#x1F6F5;  Motos" styleClass="card-title"
+                           style="-fx-font-size:14;"/>
+                    <HBox spacing="16" alignment="CENTER">
+                        <VBox alignment="CENTER">
+                            <Label text="Cap." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblCapMotos" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;"/>
+                        </VBox>
+                        <VBox alignment="CENTER">
+                            <Label text="Ocup." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblOcupMotos" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;-fx-text-fill:#c62828;"/>
+                        </VBox>
+                        <VBox alignment="CENTER">
+                            <Label text="Disp." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblDispMotos" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;-fx-text-fill:#2e7d32;"/>
+                        </VBox>
+                    </HBox>
+                    <ProgressBar fx:id="progressMotos" prefWidth="190" prefHeight="10" progress="0"/>
+                </VBox>
+
+                <!-- Bicicletas -->
+                <VBox styleClass="card" spacing="10" prefWidth="220" alignment="CENTER">
+                    <Label text="&#x1F6B2;  Bicicletas" styleClass="card-title"
+                           style="-fx-font-size:14;"/>
+                    <HBox spacing="16" alignment="CENTER">
+                        <VBox alignment="CENTER">
+                            <Label text="Cap." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblCapBici" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;"/>
+                        </VBox>
+                        <VBox alignment="CENTER">
+                            <Label text="Ocup." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblOcupBici" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;-fx-text-fill:#c62828;"/>
+                        </VBox>
+                        <VBox alignment="CENTER">
+                            <Label text="Disp." style="-fx-font-size:11;-fx-text-fill:#607d8b;"/>
+                            <Label fx:id="lblDispBici" text="0" styleClass="card-value"
+                                   style="-fx-font-size:22;-fx-text-fill:#2e7d32;"/>
+                        </VBox>
+                    </HBox>
+                    <ProgressBar fx:id="progressBici" prefWidth="190" prefHeight="10" progress="0"/>
+                </VBox>
+            </HBox>
+
+            <Label text="Actualización en tiempo real cada 30 segundos."
+                   styleClass="msg-info"/>
+        </VBox>
+    </center>
+</BorderPane>

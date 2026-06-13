@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.RegistrarIngresoController"
+            prefWidth="900" prefHeight="600">
+
+    <top>
+        <HBox styleClass="header-pane" alignment="CENTER_LEFT" spacing="20">
+            <Button text="&#x2190; Volver" styleClass="btn-secondary" onAction="#handleVolver"/>
+            <Label text="Registrar Ingreso de Vehículo" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="20" style="-fx-padding:30;" alignment="TOP_CENTER">
+
+                <HBox spacing="30" alignment="TOP_CENTER">
+                    <!-- Formulario -->
+                    <VBox styleClass="form-pane" spacing="14" prefWidth="420">
+                        <Label text="Datos del Vehículo"
+                               style="-fx-font-size:16;-fx-font-weight:bold;-fx-text-fill:#1a237e;"/>
+
+                        <VBox spacing="4">
+                            <Label text="Placa *" styleClass="field-label"/>
+                            <TextField fx:id="txtPlaca" promptText="Ej: ABC123"
+                                       styleClass="text-field"/>
+                        </VBox>
+
+                        <VBox spacing="4">
+                            <Label text="Tipo de Vehículo *" styleClass="field-label"/>
+                            <ComboBox fx:id="cmbTipo" promptText="Seleccione tipo"
+                                      styleClass="combo-box" maxWidth="Infinity"
+                                      onAction="#handleTipoSeleccionado"/>
+                        </VBox>
+
+                        <VBox spacing="4">
+                            <Label text="Espacio Disponible" styleClass="field-label"/>
+                            <ComboBox fx:id="cmbEspacio" promptText="Seleccione espacio"
+                                      styleClass="combo-box" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <Label fx:id="lblCupos" styleClass="msg-info" text=""/>
+                        <Label fx:id="lblMensaje" styleClass="msg-error" text="" wrapText="true"/>
+
+                        <HBox spacing="12">
+                            <Button text="Registrar Ingreso" styleClass="btn-primary"
+                                    onAction="#handleRegistrar" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <Button text="Limpiar" styleClass="btn-secondary"
+                                    onAction="#handleLimpiar"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Info cupos -->
+                    <VBox styleClass="form-pane" spacing="14" prefWidth="280">
+                        <Label text="Disponibilidad Actual"
+                               style="-fx-font-size:14;-fx-font-weight:bold;-fx-text-fill:#1a237e;"/>
+                        <VBox styleClass="card" spacing="8">
+                            <Label text="Carros" styleClass="card-title"/>
+                            <Label fx:id="lblCuposCarros" text="—" styleClass="card-value"/>
+                        </VBox>
+                        <VBox styleClass="card" spacing="8">
+                            <Label text="Motos" styleClass="card-title"/>
+                            <Label fx:id="lblCuposMotos" text="—" styleClass="card-value"/>
+                        </VBox>
+                        <VBox styleClass="card" spacing="8">
+                            <Label text="Bicicletas" styleClass="card-title"/>
+                            <Label fx:id="lblCuposBicicletas" text="—" styleClass="card-value"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
